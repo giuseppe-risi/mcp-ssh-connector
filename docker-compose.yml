@@ -1,0 +1,62 @@
+version: '3.9'
+
+services:
+  mcp-ssh-connector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mcp-ssh-connector:latest
+    container_name: mcp-ssh-connector
+    restart: unless-stopped
+
+    environment:
+      - MCP_TRANSPORT=${MCP_TRANSPORT:-sse}
+      - MCP_PORT=${MCP_PORT:-3001}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - LOG_DIR=/app/logs
+      - CONFIG_DIR=/app/config
+      - SSH_DEFAULT_KEY_PATH=/app/keys/id_rsa
+      - SSH_KEY_PASSPHRASE=${SSH_KEY_PASSPHRASE:-}
+      - SSH_CONNECT_TIMEOUT=${SSH_CONNECT_TIMEOUT:-10000}
+      - SSH_OPERATION_TIMEOUT=${SSH_OPERATION_TIMEOUT:-30000}
+      - SSH_RETRY_ATTEMPTS=${SSH_RETRY_ATTEMPTS:-3}
+      - SSH_RETRY_DELAY_MS=${SSH_RETRY_DELAY_MS:-1000}
+      - RATE_LIMIT_MAX=${RATE_LIMIT_MAX:-10}
+      - RATE_LIMIT_WINDOW_MS=${RATE_LIMIT_WINDOW_MS:-60000}
+      - MAX_FILE_SIZE=${MAX_FILE_SIZE:-1048576}
+
+    volumes:
+      # SSH keys - NEVER baked into image
+      - type: bind
+        source: ./keys
+        target: /app/keys
+        read_only: true
+      # Audit logs
+      - type: bind
+        source: ./logs
+        target: /app/logs
+      # Config (servers.yml, whitelist.yml)
+      - type: bind
+        source: ./config
+        target: /app/config
+        read_only: true
+
+    ports:
+      - "${MCP_PORT:-3001}:3001"
+
+    networks:
+      - mcp-net
+
+    env_file:
+      - .env
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  mcp-net:
+    driver: bridge
+    name: mcp-ssh-network

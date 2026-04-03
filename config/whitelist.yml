@@ -1,0 +1,90 @@
+# MCP SSH Connector - Command Whitelist
+# Only commands matching these patterns are allowed
+# Patterns support glob-style wildcards (*)
+allowed_commands:
+  # System status
+  - "systemctl status *"
+  - "systemctl list-units *"
+  - "service * status"
+  - "ps aux"
+  - "ps aux | grep *"
+  - "top -bn1"
+  - "htop -n1 *"
+  - "uptime"
+  - "hostname"
+  - "uname *"
+  - "df *"
+  - "du *"
+  - "free *"
+  - "vmstat *"
+  - "iostat *"
+  - "netstat *"
+  - "ss *"
+  - "ip *"
+  - "ifconfig *"
+
+  # Logs
+  - "tail *"
+  - "head *"
+  - "cat /var/log/*"
+  - "journalctl *"
+  - "grep * /var/log/*"
+
+  # File operations (read-only)
+  - "ls *"
+  - "find * -type f *"
+  - "stat *"
+  - "md5sum *"
+  - "sha256sum *"
+  - "wc *"
+
+  # Network
+  - "ping -c * *"
+  - "traceroute *"
+  - "nslookup *"
+  - "dig *"
+  - "curl -s *"
+  - "wget -q *"
+
+  # Docker (read-only)
+  - "docker ps *"
+  - "docker images *"
+  - "docker stats *"
+  - "docker logs *"
+  - "docker inspect *"
+
+  # System info
+  - "echo *"
+  - "date"
+  - "whoami"
+  - "id"
+  - "env"
+  - "printenv *"
+
+  # Package management (status only)
+  - "apt list *"
+  - "dpkg -l *"
+  - "rpm -q *"
+  - "yum list *"
+
+# Explicitly blocked patterns (checked first)
+blocked_commands:
+  - "rm *"
+  - "rmdir *"
+  - "dd *"
+  - "mkfs *"
+  - "fdisk *"
+  - "format *"
+  - "shutdown *"
+  - "reboot *"
+  - "halt *"
+  - "poweroff *"
+  - "kill *"
+  - "killall *"
+  - "pkill *"
+  - "chmod 777 *"
+  - "chown * /etc/*"
+  - "passwd *"
+  - "userdel *"
+  - "> /dev/*"
+  - "* > /etc/*"

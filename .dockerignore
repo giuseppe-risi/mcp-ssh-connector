@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.gitignore
+*.md
+tests
+.env
+.env.*
+!.env.example
+keys/*.pem
+keys/id_*
+logs/*.log
+.omc

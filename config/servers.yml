@@ -1,0 +1,10 @@
+# MCP SSH Connector - Server Configuration
+servers:
+  - id: ansible-controller
+    label: "Ansible Controller (iSmartFrame)"
+    host: "192.168.163.189"
+    port: 22
+    auth:
+      method: password
+      username: ismartframe
+      password: "${ANSIBLE_CONTROLLER_PASSWORD}"

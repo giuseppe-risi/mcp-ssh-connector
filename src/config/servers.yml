@@ -1,0 +1,31 @@
+# MCP SSH Connector - Server Configuration
+# Each server entry defines a remote host accessible via SSH
+servers:
+  - id: example-server
+    label: "Example Server"
+    host: "192.168.10.100"
+    port: 22
+    auth:
+      method: key
+      username: admin
+      key_path: /app/keys/id_rsa
+      # passphrase: "" # Optional: SSH key passphrase
+
+  # - id: db-server
+  #   label: "Database Server"
+  #   host: "192.168.10.101"
+  #   port: 22
+  #   auth:
+  #     method: password
+  #     username: dbadmin
+  #     password: "${DB_SERVER_PASSWORD}"  # Resolved from env var
+
+  # Bastion/jump host example:
+  # - id: bastion
+  #   label: "Bastion Host"
+  #   host: "10.0.0.1"
+  #   port: 22
+  #   auth:
+  #     method: key
+  #     username: jumpuser
+  #     key_path: /app/keys/bastion_rsa
